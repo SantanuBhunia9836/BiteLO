@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Shooter</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        #spaceships {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+        }
+
+        #barriers {
+            position: absolute;
+            min-width: 100px;
+            height: 100px;
+            background-color: red;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #score {
+            font-size: 24px;
+            margin: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <h1>Space Shooter</h1>
+        <div id="spaceships"></div>
+        <div id="barriers"></div>
+        <div id="score">Score: 0</div>
+    </div>
+
+    <script>
+        const spaceships = document.getElementById('spaceships');
+        const barriers = document.getElementById('barriers');
+        const scoreElement = document.getElementById('score');
+
+        let score = 0;
+        let remainingSpaceships = 5;
+
+        function createSpaceships() {
+            spaceships.innerHTML = '';
+            for (let i = 0; i < remainingSpaceships; i++) {
+                const spaceship = createSpaceShip();
+                spaceships.appendChild(spaceship);
+            }
+        }
+
+        function createSpaceShip() {
+            const container = document.createElement('div');
+            container.className = 'spaceships';
+            container.textContent = `'# ${remainingSpaceships - (i + 1)}`;
+            return container;
+        }
+
+        function shoot() {
+            const barriersContainer = document.getElementById('barriers');
+            const barrier = createBarrier();
+
+            if (barrier && !barrier.isShooting()) {
+                barrier.shot = true;
+                setTimeout(() => {
+                    barrier.remove();
+                }, 100);
+            }
+            barriersContainer.appendChild(barrier);
+        }
+
+        function createBarriers() {
+            for (let i = 0; i < 3; i++) {
+                const barrier = document.createElement('div');
+                barrier.className = 'barriers';
+                barrier.style.left = `${Math.random() * 100}%`;
+                barrier.style.width = '50px';
+                barrier.style.height = '50px';
+                barrier.style.backgroundColor = `hsl(${Math.random() * 360}deg)`;
+                barrier.innerHTML = '';
+                barriers.appendChild(barrier);
+            }
+        }
+
+        function createSpaceShip() {
+            const container = document.createElement('div');
+            container.className = 'spaceships';
+            const spaceship = document.querySelector(`[data-index="${i}"]`);
+
+            if (spaceship && !spaceship.isShooting()) {
+                shipElement.appendChild(spaceship);
+                spaceship.shot = true;
+                setTimeout(() => {
+                    spaceship.remove();
+                }, 300);
+            }
+
+            container.innerHTML = `
+                <div class="spaceships">
+                    <div class="barriers" id="${i}"></div>
+                    ${spaceship && spaceship.textContent}
+                </div>
+            `;
+
+            return container;
+        }
+
+        function createBarrier() {
+            const barrierContainer = document.createElement('div');
+            barrierContainer.className = 'barriers';
+            barrierContainer.style.left = `${Math.random() * 100}%`;
+            setTimeout(() => {
+                barrierContainer.remove();
+            }, 500);
+            return barrierContainer;
+        }
+
+        function updateBarriers() {
+            for (let i = 0; i < barriers.children.length; i++) {
+                if (barriers.children[i].isShooting()) {
+                    const index = barriers.children.indexOf(i);
+                    if (index !== -1) {
+                        barriers.children.splice(index, 1);
+                    }
+                }
+            }
+        }
+
+        function updateSpaceships() {
+            for (let i = spaceships.children.length - 1; i >= 0; i--) {
+                if (!spaceships.children[i].isShooting()) {
+                    const index = i;
+                    if (index !== -1) {
+                        spaceships.splice(index, 1);
+                    }
+                }
+            }
+        }
+
+        function updateScore() {
+            scoreElement.textContent = `Score: ${score}`;
+            score = Math.max(0, score + 10);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!remainingSpaceships || !spaceship && !barrier && !shot && !shooting) return;
+
+            const rect = spaceships.children.find(i => i === e.key).offset;
+            if (rect) {
+                shoot();
+            }
+        });
+
+        document.addEventListener('keyup', () => {
+            for (let i = 0; i < spaceships.children.length; i++) {
+                if (!spaceships.children[i].isShooting()) {
+                    spaceships.children[i].remove();
+                }
+            }
+        });
+
+        createSpaceships();
+    </script>
+</body>
+</html>

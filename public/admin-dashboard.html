@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOODix Admin Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .sidebar {
+        min-height: calc(100vh - 56px);
+        width: 250px;
+        background-color: #212529;
+        color: white;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        overflow-y: auto;
+        transition: all 0.3s;
+      }
+      .sidebar-link {
+        padding: 10px 15px;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .sidebar-link:hover {
+        color: white;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      .sidebar-link.active {
+        color: white;
+        background-color: #0d6efd;
+      }
+      .sidebar-icon {
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+      .main-content {
+        margin-left: 250px;
+        padding: 20px;
+        margin-top: 56px;
+        flex: 1;
+      }
+      .card {
+        height: 100%;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+      }
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+      @media (max-width: 768px) {
+        .sidebar {
+          margin-left: -250px;
+        }
+        .sidebar.show {
+          margin-left: 0;
+        }
+        .main-content {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container-fluid">
+        <button class="navbar-toggler me-2" type="button" id="sidebar-toggle">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand" href="#">FOODix Admin</a>
+        <div class="ms-auto d-flex align-items-center">
+          <div class="text-light me-3 d-none d-md-inline">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="admin-name">Admin</span>
+          </div>
+          <button class="btn btn-outline-light btn-sm" id="logout-button">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar">
+      <div class="p-3 border-bottom border-secondary">
+        <h5 class="mb-0">Menu</h5>
+      </div>
+      <a href="#" class="sidebar-link active">
+        <i class="bi bi-speedometer2 sidebar-icon"></i>
+        Dashboard
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="bi bi-bag sidebar-icon"></i>
+        Orders
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="bi bi-box sidebar-icon"></i>
+        Products
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="bi bi-people sidebar-icon"></i>
+        Users
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="bi bi-chat-dots sidebar-icon"></i>
+        Messages
+      </a>
+      <a href="#" class="sidebar-link">
+        <i class="bi bi-gear sidebar-icon"></i>
+        Settings
+      </a>
+      <hr class="border-secondary mx-3" />
+      <a href="/" class="sidebar-link">
+        <i class="bi bi-house sidebar-icon"></i>
+        Visit Site
+      </a>
+    </div>
+
+    <div class="main-content">
+      <h2 class="mb-4">Dashboard</h2>
+
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-body d-flex align-items-center">
+              <div
+                class="stat-icon me-3"
+                style="
+                  background-color: rgba(102, 16, 242, 0.1);
+                  color: #6610f2;
+                "
+              >
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <div>
+                <p class="text-muted mb-1">Total Users</p>
+                <h3 class="mb-0" id="user-count">--</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-body d-flex align-items-center">
+              <div
+                class="stat-icon me-3"
+                style="
+                  background-color: rgba(253, 126, 20, 0.1);
+                  color: #fd7e14;
+                "
+              >
+                <i class="bi bi-bag-fill"></i>
+              </div>
+              <div>
+                <p class="text-muted mb-1">Total Orders</p>
+                <h3 class="mb-0" id="order-count">--</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-body d-flex align-items-center">
+              <div
+                class="stat-icon me-3"
+                style="
+                  background-color: rgba(32, 201, 151, 0.1);
+                  color: #20c997;
+                "
+              >
+                <i class="bi bi-grid-fill"></i>
+              </div>
+              <div>
+                <p class="text-muted mb-1">Total Products</p>
+                <h3 class="mb-0" id="product-count">--</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-body d-flex align-items-center">
+              <div
+                class="stat-icon me-3"
+                style="background-color: rgba(25, 135, 84, 0.1); color: #198754"
+              >
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div>
+                <p class="text-muted mb-1">Revenue</p>
+                <h3 class="mb-0" id="revenue">--</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">Recent Orders</h5>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders">
+                    <tr>
+                      <td colspan="5" class="text-center">Loading...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">Order Status</h5>
+            </div>
+            <div class="card-body">
+              <div id="order-status">Loading...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Check if user is authenticated as admin
+      document.addEventListener("DOMContentLoaded", function () {
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+        // If no user or not admin, redirect to login
+        if (!user || !user.token || !user.isAdmin) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        // Display admin name
+        document.getElementById("admin-name").textContent =
+          user.name || "Admin";
+
+        // Load dashboard data
+        fetchDashboardData(user.token);
+
+        // Set up logout button
+        document
+          .getElementById("logout-button")
+          .addEventListener("click", function () {
+            localStorage.removeItem("user");
+            window.location.href = "/admin/login";
+          });
+
+        // Mobile sidebar toggle
+        document
+          .getElementById("sidebar-toggle")
+          .addEventListener("click", function () {
+            document.querySelector(".sidebar").classList.toggle("show");
+          });
+      });
+
+      // Fetch dashboard data from the API
+      async function fetchDashboardData(token) {
+        try {
+          const response = await fetch("/api/admin/dashboard", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to fetch dashboard data");
+          }
+
+          const data = await response.json();
+
+          // Update stats
+          document.getElementById("user-count").textContent =
+            data.totalUsers || 0;
+          document.getElementById("order-count").textContent =
+            data.totalOrders || 0;
+          document.getElementById("product-count").textContent =
+            data.productCount || 0;
+          document.getElementById("revenue").textContent = `$${(
+            data.revenue || 0
+          ).toFixed(2)}`;
+
+          // Update recent orders
+          updateRecentOrders(data.recentOrders || []);
+
+          // Update order status
+          updateOrderStatus(data.orderStats || {});
+        } catch (error) {
+          console.error("Error fetching dashboard data:", error);
+
+          // Show some demo data instead
+          document.getElementById("user-count").textContent = "42";
+          document.getElementById("order-count").textContent = "156";
+          document.getElementById("product-count").textContent = "64";
+          document.getElementById("revenue").textContent = "$12,589.99";
+
+          // Demo orders
+          updateRecentOrders(getDemoOrders());
+          updateOrderStatus(getDemoOrderStats());
+        }
+      }
+
+      // Update recent orders table
+      function updateRecentOrders(orders) {
+        const tbody = document.getElementById("recent-orders");
+
+        if (orders.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="text-center">No orders found</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = orders
+          .map(
+            (order) => `
+                <tr>
+                    <td>#${order._id.substring(0, 8)}</td>
+                    <td>${order.user ? order.user.name : "Guest"}</td>
+                    <td>${getStatusBadge(order.status || "pending")}</td>
+                    <td>${formatDate(order.createdAt)}</td>
+                    <td>$${order.totalPrice.toFixed(2)}</td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      // Update order status section
+      function updateOrderStatus(stats) {
+        const container = document.getElementById("order-status");
+
+        const statusItems = [
+          { key: "pending", label: "Pending", color: "#ffc107" },
+          { key: "processing", label: "Processing", color: "#0d6efd" },
+          { key: "shipped", label: "Shipped", color: "#0dcaf0" },
+          { key: "delivered", label: "Delivered", color: "#198754" },
+          { key: "cancelled", label: "Cancelled", color: "#dc3545" },
+        ];
+
+        const html = statusItems
+          .map((item) => {
+            const count = stats[item.key] || 0;
+            return `
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span>${item.label}</span>
+                            <span>${count}</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar" role="progressbar" 
+                                 style="width: ${count}%; background-color: ${item.color};" 
+                                 aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+
+        container.innerHTML = html;
+      }
+
+      // Helper function to format date
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+      }
+
+      // Helper function to generate status badge HTML
+      function getStatusBadge(status) {
+        const badgeColors = {
+          pending: "warning",
+          processing: "primary",
+          shipped: "info",
+          delivered: "success",
+          cancelled: "danger",
+        };
+
+        const color = badgeColors[status] || "secondary";
+
+        return `<span class="badge bg-${color}">${status}</span>`;
+      }
+
+      // Demo data
+      function getDemoOrders() {
+        return [
+          {
+            _id: "1a2b3c4d5e",
+            user: { name: "John Doe" },
+            totalPrice: 59.99,
+            status: "processing",
+            createdAt: new Date(Date.now() - 86400000).toISOString(),
+          },
+          {
+            _id: "2b3c4d5e6f",
+            user: { name: "Jane Smith" },
+            totalPrice: 128.5,
+            status: "delivered",
+            createdAt: new Date(Date.now() - 172800000).toISOString(),
+          },
+          {
+            _id: "3c4d5e6f7g",
+            user: { name: "Bob Johnson" },
+            totalPrice: 79.99,
+            status: "pending",
+            createdAt: new Date(Date.now() - 259200000).toISOString(),
+          },
+          {
+            _id: "4d5e6f7g8h",
+            user: { name: "Alice Brown" },
+            totalPrice: 45.75,
+            status: "shipped",
+            createdAt: new Date(Date.now() - 345600000).toISOString(),
+          },
+          {
+            _id: "5e6f7g8h9i",
+            user: { name: "Chris Wilson" },
+            totalPrice: 112.3,
+            status: "cancelled",
+            createdAt: new Date(Date.now() - 432000000).toISOString(),
+          },
+        ];
+      }
+
+      function getDemoOrderStats() {
+        return {
+          pending: 12,
+          processing: 8,
+          shipped: 15,
+          delivered: 42,
+          cancelled: 3,
+        };
+      }
+    </script>
+  </body>
+</html>

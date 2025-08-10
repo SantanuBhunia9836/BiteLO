@@ -1,0 +1,12 @@
+FROM mongo:6.0
+
+# Set default authentication database
+ENV MONGO_INITDB_DATABASE=foodix
+
+# Add custom MongoDB initialization scripts
+COPY docker_foodix/mongo-init.js /docker-entrypoint-initdb.d/
+
+# Expose MongoDB port
+EXPOSE 27017
+
+CMD ["mongod"] 

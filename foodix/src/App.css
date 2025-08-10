@@ -1,0 +1,825 @@
+/* General Styles */
+:root {
+  --primary-color: #ff6b6b;
+  --secondary-color: #4ecdc4;
+  --dark-color: #292f36;
+  --light-color: #f7f7f7;
+  --success-color: #2ecc71;
+  --warning-color: #f39c12;
+  --danger-color: #e74c3c;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.main-content {
+  min-height: calc(100vh - 160px);
+}
+
+/* Bootstrap Overrides */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #ff5252;
+  border-color: #ff5252;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+/* Navbar Styles */
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+}
+
+/* Food Card Styles */
+.food-card {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.food-card:active {
+  transform: scale(0.98);
+}
+
+.food-image-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.food-image {
+  transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-image {
+  transform: scale(1.05);
+}
+
+/* Category Filter Styles */
+.category-filter .nav-link {
+  color: var(--dark-color);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.category-filter .nav-link:hover {
+  background-color: #f0f0f0;
+}
+
+.category-filter .nav-link.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Hero Section Styles */
+.hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/public/images/bg.png');
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero-image {
+  border: 8px solid white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart Styles */
+.cart-item {
+  transition: background-color 0.3s ease;
+}
+
+.cart-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* Food Detail Page Styles */
+.food-detail-image img {
+  width: 100%;
+  border: 8px solid white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.food-detail-features {
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Footer Styles */
+footer {
+  background-color: var(--dark-color);
+  color: white;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .login-form-container {
+    width: 100%;
+    padding: 15px;
+  }
+  
+  /* Improve navbar on mobile */
+  .navbar .container {
+    padding: 0 10px;
+  }
+  
+  .navbar-brand {
+    font-size: 1.3rem;
+  }
+  
+  /* Make cards full width on mobile */
+  .food-card {
+    margin-bottom: 15px;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  /* Better spacing for food details page */
+  .food-detail-image {
+    margin-bottom: 20px;
+  }
+  
+  /* Improve form elements on mobile */
+  .form-control {
+    height: 45px;
+  }
+  
+  .btn {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Fix content padding on mobile */
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  /* Improve table display on mobile */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  /* Fix footer on mobile */
+  footer {
+    text-align: center;
+    padding: 20px 0;
+  }
+  
+  footer .col-md-4 {
+    margin-bottom: 20px;
+  }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 576px) {
+  /* Further refinements for very small screens */
+  h1 {
+    font-size: 1.8rem !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  .card {
+    border-radius: 10px;
+  }
+  
+  /* Improve form elements on very small screens */
+  .input-group {
+    flex-direction: column;
+  }
+  
+  .input-group-text {
+    border-radius: 5px 5px 0 0 !important;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .input-group .form-control {
+    border-radius: 0 0 5px 5px !important;
+    border-left: 1px solid #ced4da !important;
+  }
+  
+  /* Fix spacing */
+  .py-5 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  
+  .my-5 {
+    margin-top: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  /* Make buttons more prominent */
+  .btn-primary {
+    width: 100%;
+  }
+  
+  /* Fix profile page layout */
+  .profile-section {
+    padding: 15px;
+  }
+  
+  /* Fix cart and checkout page */
+  .cart-page .table th, 
+  .cart-page .table td {
+    padding: 0.5rem;
+  }
+  
+  /* Add some scroll smoothness */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Fix touch input on mobile */
+@media (pointer: coarse) {
+  .btn, .nav-link, .form-control {
+    min-height: 44px; /* Apple's recommended minimum tap target size */
+  }
+  
+  select.form-control {
+    height: auto;
+    padding: 10px;
+  }
+  
+  input[type="checkbox"], 
+  input[type="radio"] {
+    transform: scale(1.5);
+    margin-right: 10px;
+  }
+}
+
+/* Fix the login page specifically for mobile */
+@media (max-width: 768px) {
+  .login-page {
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .login-container {
+    height: auto;
+  }
+  
+  .left-panel {
+    display: none !important; /* Hide the decorative panel on mobile */
+  }
+  
+  .right-panel {
+    min-height: 100vh;
+    padding: 20px !important;
+  }
+  
+  .login-form-container {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .card {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  
+  .card-body {
+    padding: 0 !important;
+  }
+}
+
+/* Animation Styles */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Login Page Styles */
+.login-page-body {
+  overflow: hidden;
+}
+
+.login-page {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  z-index: -1;
+}
+
+.login-container {
+  height: 100vh;
+  padding: 0;
+}
+
+.left-panel {
+  background: rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/public/images/food-background.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px);
+}
+
+.right-panel {
+  background-color: #f8f9fa;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Navbar Styles */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Styles */
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Styles */
+.form-control {
+  border-radius: 5px;
+  padding: 10px 15px;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(255, 126, 95, 0.25);
+  border-color: #ff7e5f;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff6b4a, #fea866);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Connection Test Styles */
+.connection-test-card {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-form-container {
+    padding: 20px;
+  }
+}
+
+/* Utility Classes */
+.mobile-full-width {
+  width: auto;
+}
+
+@media (max-width: 992px) {
+  .mobile-full-width {
+    width: 100% !important;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  
+  /* Improve nav items spacing on mobile */
+  .navbar .nav-item {
+    margin-bottom: 8px;
+  }
+  
+  /* Add dividers between nav items */
+  .navbar .nav-item:not(:last-child) {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 8px;
+  }
+  
+  /* Fix the collapsed navbar menu */
+  .navbar-collapse {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+  }
+  
+  /* Make tappable areas larger for mobile */
+  .nav-link {
+    padding: 12px 15px !important; 
+    font-size: 16px;
+  }
+  
+  /* Make the navbar toggler larger and easier to tap */
+  .navbar-toggler {
+    padding: 10px;
+    border: none;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+  }
+
+  .navbar-toggler:focus {
+    box-shadow: none;
+    outline: 2px solid var(--primary-color);
+  }
+  
+  /* Improve mobile spacing */
+  .navbar-nav .nav-item {
+    margin: 5px 0;
+  }
+}
+
+/* Fix input-group display on mobile - replacing existing input-group styles */
+@media (max-width: 576px) {
+  /* Reset input group styles */
+  .input-group {
+    display: flex;
+    flex-direction: row !important; /* Override the column direction */
+  }
+  
+  .input-group-text {
+    border-radius: 5px 0 0 5px !important;
+    width: auto !important;
+    border-right: 0;
+  }
+  
+  .input-group .form-control {
+    border-radius: 0 5px 5px 0 !important;
+    border-left: 0 !important;
+  }
+  
+  /* Fix password visibility button */
+  .input-group .btn {
+    border-radius: 0 5px 5px 0 !important;
+    height: 45px;
+  }
+  
+  /* Make buttons more user-friendly on small screens */
+  .btn {
+    font-size: 16px !important;
+    padding: 10px 15px !important;
+    height: auto !important; /* Override fixed height */
+  }
+  
+  /* Improve touch targets */
+  .card-body {
+    padding: 15px !important;
+  }
+  
+  /* Fix food card descriptions */
+  .small {
+    font-size: 14px !important; /* Make small text a bit larger on mobile */
+  }
+}
+
+/* Force hardware acceleration for smoother scrolling and animations */
+html, body {
+  -webkit-overflow-scrolling: touch; 
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Fix Bootstrap button alignment */
+.btn.btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Fix images on mobile */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cool Modern Enhancements */
+.food-card {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.food-card:active {
+  transform: scale(0.98);
+}
+
+/* Cool floating action button for cart on mobile */
+@media (max-width: 768px) {
+  .floating-cart-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    z-index: 1000;
+    color: white;
+    font-size: 24px;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .floating-cart-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  }
+  
+  .floating-cart-btn .badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 12px;
+  }
+
+  /* Bottom navigation bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0 8px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+  
+  .mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #777;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  
+  .mobile-bottom-nav a.active {
+    color: var(--primary-color);
+  }
+  
+  .mobile-bottom-nav i {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  
+  /* Add padding to main content to account for bottom nav */
+  .main-content {
+    padding-bottom: 70px;
+  }
+  
+  /* Make navbar fixed at top */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  /* Hide the regular navbar on mobile */
+  .navbar-collapse {
+    display: none !important;
+  }
+  
+  /* Adjust logo and header */
+  .navbar-brand {
+    margin: 0 auto;
+    font-size: 1.5rem !important;
+  }
+  
+  /* Cool card effects */
+  .food-card {
+    margin-bottom: 20px;
+  }
+  
+  .food-image-container {
+    border-radius: 12px 12px 0 0;
+  }
+  
+  /* More modern buttons */
+  .btn {
+    border-radius: 50px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Material-like card effects */
+.card {
+  transition: box-shadow 0.3s ease !important;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* Nicer badges */
+.badge {
+  font-weight: 500 !important;
+  padding: 0.35em 0.65em !important;
+  letter-spacing: 0.5px;
+}
+
+/* Better loading state */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255,107,107,0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Easy access features */
+.search-bar {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 20px;
+  padding-left: 40px;
+  border-radius: 50px;
+  border: 1px solid #eee;
+  background: #f9f9f9;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  box-shadow: 0 0 0 3px rgba(255,107,107,0.2);
+  border-color: var(--primary-color);
+  background: white;
+}
+
+.search-bar i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+}
+
+/* Quick Access Grid */
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.quick-access-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  color: var(--dark-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.quick-access-item:hover, .quick-access-item:active {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  color: var(--primary-color);
+}
+
+.quick-access-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--primary-color);
+}
+
+.quick-access-item span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  .quick-access-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
