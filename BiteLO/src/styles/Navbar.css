@@ -1,0 +1,139 @@
+/* Main header wrapper with a new gradient inspired by the image */
+.header-styled {
+    background: linear-gradient(90deg, #e74c3c, #f39c12);
+    min-height: 400px;
+    padding-bottom: 100px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The SVG curve element */
+.header-curve {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+}
+
+/* Ensure navbar content is above everything */
+.header-styled .navbar {
+    position: relative;
+    z-index: 10;
+    background-color: transparent !important;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* Subtle line from image */
+}
+
+/* --- Hero "B" Styles --- */
+
+.hero-b-container {
+    position: absolute;
+    top: 55%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-b-char {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38rem;
+    font-weight: 700;
+    /* Updated color to be a solid, semi-transparent red */
+    color: rgba(220, 50, 40, 0.15);
+    line-height: 1;
+    position: absolute;
+}
+
+/* Container for the single icon */
+.hero-icon-container {
+    position: absolute;
+    top: 45%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Navbar Styles --- */
+
+.header-styled .navbar-brand span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+}
+
+.header-styled .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    margin: 0 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.header-styled .nav-link:hover {
+    color: white !important;
+}
+
+.header-styled .btn-logout-styled {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    font-weight: 500;
+    padding: 0.375rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.header-styled .btn-logout-styled:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: white;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%c/svg%3e");
+}
+
+@media (max-width: 991.98px) {
+    .header-styled {
+        min-height: 350px;
+        padding-bottom: 80px;
+    }
+
+    .hero-b-container {
+        left: 15%;
+        top: 60%;
+    }
+
+    .hero-b-char {
+        font-size: 30rem;
+    }
+
+    .navbar-collapse {
+        background-color: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-b-container {
+        display: none;
+    }
+
+    .header-styled {
+        min-height: auto;
+    }
+}
